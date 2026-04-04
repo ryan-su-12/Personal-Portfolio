@@ -84,6 +84,7 @@ export default function Particles() {
     draw();
 
     function onResize() {
+      if (!canvas) return;
       W = window.innerWidth;
       H = window.innerHeight;
       canvas.width = W;
