@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import Projects from "./Projects";
+import SplashScreen from "./SplashScreen";
 
 const Particles = dynamic(() => import("./Particles"), { ssr: false });
 
@@ -32,7 +33,7 @@ const SECTION_CONTENT: Record<Section, React.ReactNode> = {
     <div className="space-y-6">
       <h2 className="text-xl font-medium text-white/90">Experience</h2>
 
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
       {/* SWE Internships */}
       <div>
         <div className="flex items-center gap-2 mb-3">
@@ -123,6 +124,7 @@ const SECTION_CONTENT: Record<Section, React.ReactNode> = {
 
 
 export default function Home() {
+  const [splashDone, setSplashDone] = useState(false);
   const [activeSection, setActiveSection] = useState<Section | null>(null);
   const [displayedSection, setDisplayedSection] = useState<Section | null>(null);
   const [loading, setLoading] = useState(false);
@@ -130,9 +132,10 @@ export default function Home() {
   const [showHint, setShowHint] = useState(false);
 
   useEffect(() => {
+    if (!splashDone) return;
     const t = setTimeout(() => setShowHint(true), 5000);
     return () => clearTimeout(t);
-  }, []);
+  }, [splashDone]);
 
   function selectSection(s: Section) {
     setActiveSection(s);
@@ -162,7 +165,8 @@ export default function Home() {
 
   const selectedLabel = SECTIONS.find((s) => s.value === activeSection)?.label;
   return (
-    <div className="flex h-screen bg-[#1a1a1a] text-white overflow-hidden">
+    <div className="flex min-h-screen sm:h-screen bg-[#1a1a1a] text-white overflow-y-auto sm:overflow-hidden">
+      <SplashScreen onDone={() => setSplashDone(true)} />
       <Particles />
 {/* Ghost icon top-right */}
       <div className="absolute top-4 right-4 text-white/20">
@@ -172,18 +176,18 @@ export default function Home() {
       </div>
 
       {/* Main */}
-      <main className="flex flex-col flex-1 items-center justify-center px-8 pb-10 relative">
+      <main className="flex flex-col flex-1 items-center justify-center px-4 sm:px-8 pb-10 pt-8 sm:pt-0 relative">
         {/* Greeting */}
         <div className="flex items-center gap-4 mb-10">
           <Image src="/logos/bowl.png" alt="bowl" width={44} height={44} className="object-contain rounded-full" />
-          <h1 className="text-[2.6rem] font-light tracking-tight text-white/88">
+          <h1 className="text-2xl sm:text-[2.6rem] font-light tracking-tight text-white/88">
             Welcome to my portfolio
           </h1>
         </div>
 
         {/* Section content panel */}
         {(loading || displayedSection) && (
-          <div className="w-full max-w-4xl bg-[#222] border border-white/[0.07] rounded-2xl p-7 mb-5">
+          <div className="w-full max-w-4xl bg-[#222] border border-white/[0.07] rounded-2xl p-4 sm:p-7 mb-5">
             {loading ? (
               <div className="flex items-center gap-2 text-white/50 text-sm">
                 <span className="flex gap-1">

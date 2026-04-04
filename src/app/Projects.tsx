@@ -15,10 +15,10 @@ type Project = {
 };
 
 const ALL_PROJECTS: Project[] = [
-  { id: "nexus", name: "Nexus", tech: [], why: "Coming soon.", desc: "Coming soon.", github: "https://github.com/ryan-su-12/nexus" },
-  { id: "foresights", name: "Foresights", tech: [], why: "Coming soon.", desc: "Coming soon.", github: "https://github.com/ryan-su-12/hack-the-hill-foresights" },
-  { id: "flux", name: "Flux", tech: [], why: "Coming soon.", desc: "Coming soon.", github: "https://github.com/ryan-su-12/Flux" },
-  { id: "cloud", name: "Cloud Cleanup", tech: [], why: "Coming soon.", desc: "Coming soon.", github: "https://github.com/ryan-su-12/cloudcleanup" },
+  { id: "nexus", name: "Nexus", tech: [], why: "Understand why your portfolio performs the way it does.", desc: "Coming soon.", github: "https://github.com/ryan-su-12/nexus" },
+  { id: "foresights", name: "Foresights", tech: [], why: "Want a better golf swing? Use Foresights!", desc: "Coming soon.", github: "https://github.com/ryan-su-12/hack-the-hill-foresights" },
+  { id: "flux", name: "Flux", tech: [], why: "Mind Map making app with build in note taking, using LLM's to give mindmaps at the click of a button", desc: "Coming soon.", github: "https://github.com/ryan-su-12/Flux" },
+  { id: "cloud", name: "Cloud Cleanup", tech: [], why: "Create a Go tool that scans an AWS account for unused or underutilized resources and either reports them or automates their cleanup. ", desc: "Coming soon.", github: "https://github.com/ryan-su-12/cloudcleanup" },
   {
     id: "qmind",
     name: "qmind.ca",
@@ -48,7 +48,7 @@ export default function Projects() {
       <h2 className="text-xl font-medium text-white/90">Projects</h2>
 
       {/* Grid */}
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {ALL_PROJECTS.map((p) => (
           <motion.div
             key={p.id}
@@ -100,7 +100,7 @@ export default function Projects() {
             {/* Focused card */}
             <motion.div
               layoutId={`card-${active.id}`}
-              className="absolute inset-x-12 top-1/2 -translate-y-1/2 bg-[#252525] border border-[#6395FF]/30 rounded-2xl p-6 z-20 shadow-2xl"
+              className="absolute inset-x-2 sm:inset-x-12 top-1/2 -translate-y-1/2 bg-[#252525] border border-[#6395FF]/30 rounded-2xl p-4 sm:p-6 z-20 shadow-2xl"
             >
               {/* Header */}
               <div className="flex items-start justify-between mb-5">
