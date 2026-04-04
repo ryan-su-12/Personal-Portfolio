@@ -99,7 +99,7 @@ export default function Classic() {
                   target={s.href.startsWith("http") ? "_blank" : undefined}
                   rel="noopener noreferrer"
                   title={s.label}
-                  className="text-white/40 hover:text-white/80 transition-colors"
+                  className="text-white/60 hover:text-white/80 transition-colors"
                 >
                   {s.svg}
                 </a>
@@ -124,7 +124,7 @@ export default function Classic() {
               className={`flex-1 py-1.5 rounded-lg text-sm font-medium capitalize transition-colors ${
                 tab === t
                   ? "bg-white/10 text-white"
-                  : "text-white/35 hover:text-white/60"
+                  : "text-white/55 hover:text-white/60"
               }`}
             >
               {t}
@@ -137,7 +137,7 @@ export default function Classic() {
           <div className="space-y-8">
             {/* About */}
             <section>
-              <h2 className="text-xs font-semibold uppercase tracking-widest text-white/25 mb-4">About Me</h2>
+              <h2 className="text-xs font-semibold uppercase tracking-widest text-white/45 mb-4">About Me</h2>
               <div className="relative w-full rounded-xl" style={{ height: 200 }}>
                 {INTERESTS.map((orb, i) => (
                   <div
@@ -161,12 +161,12 @@ export default function Classic() {
 
             {/* Projects preview */}
             <section>
-              <h2 className="text-xs font-semibold uppercase tracking-widest text-white/25 mb-4">Projects</h2>
+              <h2 className="text-xs font-semibold uppercase tracking-widest text-white/45 mb-4">Projects</h2>
               <div className="grid grid-cols-3 gap-2">
                 {PROJECTS.slice(0, 3).map((p) => (
                   <div key={p.name} className="bg-white/[0.04] border border-white/[0.07] rounded-xl p-3 hover:bg-white/[0.07] transition-colors cursor-pointer" onClick={() => setTab("projects")}>
                     <div className="text-white/75 text-sm font-medium">{p.name}</div>
-                    <div className="text-white/25 text-xs mt-0.5">{p.tag}</div>
+                    <div className="text-white/45 text-xs mt-0.5">{p.tag}</div>
                   </div>
                 ))}
               </div>
@@ -174,15 +174,15 @@ export default function Classic() {
 
             {/* Experience preview */}
             <section>
-              <h2 className="text-xs font-semibold uppercase tracking-widest text-white/25 mb-4">Professional Experience</h2>
+              <h2 className="text-xs font-semibold uppercase tracking-widest text-white/45 mb-4">Professional Experience</h2>
               <div className="space-y-2">
                 {EXPERIENCE.slice(0, 3).map((e) => (
                   <div key={e.role} className="bg-white/[0.04] border border-white/[0.07] rounded-xl px-4 py-3 hover:bg-white/[0.07] transition-colors cursor-pointer" onClick={() => setTab("experience")}>
                     <div className="text-white/80 text-sm font-medium">{e.role}</div>
-                    <div className="text-white/35 text-xs mt-0.5">{e.detail}</div>
+                    <div className="text-white/55 text-xs mt-0.5">{e.detail}</div>
                   </div>
                 ))}
-                <button onClick={() => setTab("experience")} className="text-[#D97757]/70 text-xs hover:text-[#D97757] transition-colors pl-1">
+                <button onClick={() => setTab("experience")} className="text-[#6395FF]/70 text-xs hover:text-[#6395FF] transition-colors pl-1">
                   View all →
                 </button>
               </div>
@@ -195,14 +195,14 @@ export default function Classic() {
           <div className="space-y-6">
             {["App", "Website"].map((category) => (
               <section key={category}>
-                <h2 className="text-xs font-semibold uppercase tracking-widest text-white/25 mb-3">{category}s</h2>
+                <h2 className="text-xs font-semibold uppercase tracking-widest text-white/45 mb-3">{category}s</h2>
                 <div className="space-y-2">
                   {PROJECTS.filter((p) => p.tag === category).map((p) => (
                     <div key={p.name} className="bg-white/[0.04] border border-white/[0.07] rounded-xl px-4 py-3 hover:bg-white/[0.07] transition-colors">
                       <div className="flex items-center justify-between">
                         <div className="text-white/80 text-sm font-medium">{p.name}</div>
                         {p.href && (
-                          <a href={p.href} target="_blank" rel="noopener noreferrer" className="text-[#D97757]/60 hover:text-[#D97757] transition-colors" onClick={(e) => e.stopPropagation()}>
+                          <a href={p.href} target="_blank" rel="noopener noreferrer" className="text-[#6395FF]/60 hover:text-[#6395FF] transition-colors" onClick={(e) => e.stopPropagation()}>
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                               <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                               <polyline points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" />
@@ -210,7 +210,7 @@ export default function Classic() {
                           </a>
                         )}
                       </div>
-                      <div className="text-white/35 text-xs mt-0.5">{p.desc}</div>
+                      <div className="text-white/55 text-xs mt-0.5">{p.desc}</div>
                     </div>
                   ))}
                 </div>
@@ -223,24 +223,24 @@ export default function Classic() {
         {tab === "experience" && (
           <div className="space-y-6">
             <section>
-              <h2 className="text-xs font-semibold uppercase tracking-widest text-white/25 mb-3">SWE Internships</h2>
+              <h2 className="text-xs font-semibold uppercase tracking-widest text-white/45 mb-3">SWE Internships</h2>
               <div className="space-y-2">
                 {EXPERIENCE.map((e) => (
                   <div key={e.role} className="bg-white/[0.04] border border-white/[0.07] rounded-xl px-4 py-3">
                     <div className="text-white/80 text-sm font-medium">{e.role}</div>
-                    <div className="text-white/35 text-xs mt-0.5">{e.detail}</div>
+                    <div className="text-white/55 text-xs mt-0.5">{e.detail}</div>
                   </div>
                 ))}
               </div>
             </section>
 
             <section>
-              <h2 className="text-xs font-semibold uppercase tracking-widest text-white/25 mb-3">Extra Curriculars</h2>
+              <h2 className="text-xs font-semibold uppercase tracking-widest text-white/45 mb-3">Extra Curriculars</h2>
               <div className="space-y-2">
                 {EXTRACURRICULARS.map((e) => (
                   <div key={e.role} className="bg-white/[0.04] border border-white/[0.07] rounded-xl px-4 py-3">
                     <div className="text-white/80 text-sm font-medium">{e.role}</div>
-                    <div className="text-white/35 text-xs mt-0.5">{e.detail}</div>
+                    <div className="text-white/55 text-xs mt-0.5">{e.detail}</div>
                   </div>
                 ))}
               </div>
@@ -251,7 +251,7 @@ export default function Classic() {
         {/* More tab */}
         {tab === "more" && (
           <div className="space-y-4">
-            <h2 className="text-xs font-semibold uppercase tracking-widest text-white/25 mb-3">Links</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-widest text-white/45 mb-3">Links</h2>
             <div className="space-y-2">
               {[
                 { label: "LinkedIn", value: "linkedin.com/in/ryan-z-su", href: "https://linkedin.com/in/ryan-z-su/" },
@@ -260,8 +260,8 @@ export default function Classic() {
               ].map((l) => (
                 <a key={l.label} href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"
                   className="flex items-center justify-between bg-white/[0.04] border border-white/[0.07] rounded-xl px-4 py-3 hover:bg-white/[0.07] transition-colors">
-                  <span className="text-white/35 text-xs w-20">{l.label}</span>
-                  <span className="text-[#D97757]/80 text-sm">{l.value}</span>
+                  <span className="text-white/55 text-xs w-20">{l.label}</span>
+                  <span className="text-[#6395FF]/80 text-sm">{l.value}</span>
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-white/20">
                     <polyline points="9 18 15 12 9 6" />
                   </svg>

@@ -5,6 +5,8 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import Projects from "./Projects";
 
+const Particles = dynamic(() => import("./Particles"), { ssr: false });
+
 const AboutOrbs = dynamic(() => import("./AboutOrbs"), { ssr: false });
 
 function CompanyLogo({ src, alt }: { src: string; alt: string }) {
@@ -14,83 +16,6 @@ function CompanyLogo({ src, alt }: { src: string; alt: string }) {
     </div>
   );
 }
-
-const NAV_ICONS = [
-  {
-    label: "Sidebar",
-    svg: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <rect x="3" y="3" width="18" height="18" rx="2" />
-        <line x1="9" y1="3" x2="9" y2="21" />
-      </svg>
-    ),
-    active: true,
-  },
-  {
-    label: "New chat",
-    svg: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <line x1="12" y1="5" x2="12" y2="19" />
-        <line x1="5" y1="12" x2="19" y2="12" />
-      </svg>
-    ),
-  },
-  {
-    label: "Search",
-    svg: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <circle cx="11" cy="11" r="7" />
-        <line x1="16.5" y1="16.5" x2="22" y2="22" />
-      </svg>
-    ),
-  },
-  {
-    label: "Projects",
-    svg: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <rect x="2" y="7" width="20" height="14" rx="2" />
-        <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
-      </svg>
-    ),
-  },
-  {
-    label: "Recents",
-    svg: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <circle cx="12" cy="12" r="9" />
-        <polyline points="12 7 12 12 15 15" />
-      </svg>
-    ),
-  },
-  {
-    label: "Starred",
-    svg: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-      </svg>
-    ),
-  },
-  {
-    label: "Agents",
-    svg: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <circle cx="8" cy="8" r="3" />
-        <circle cx="16" cy="8" r="3" />
-        <circle cx="8" cy="16" r="3" />
-        <circle cx="16" cy="16" r="3" />
-      </svg>
-    ),
-  },
-  {
-    label: "API",
-    svg: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <polyline points="16 18 22 12 16 6" />
-        <polyline points="8 6 2 12 8 18" />
-      </svg>
-    ),
-  },
-];
 
 type Section = "about" | "experience" | "projects" | "extracurriculars";
 
@@ -111,7 +36,7 @@ const SECTION_CONTENT: Record<Section, React.ReactNode> = {
       {/* SWE Internships */}
       <div>
         <div className="flex items-center gap-2 mb-3">
-          <span className="text-xs font-semibold uppercase tracking-widest text-white/25 whitespace-nowrap">SWE Internships</span>
+          <span className="text-xs font-semibold uppercase tracking-widest text-white/45 whitespace-nowrap">SWE Internships</span>
           <div className="flex-1 h-px bg-white/[0.06]" />
         </div>
         <div className="space-y-4">
@@ -127,11 +52,11 @@ const SECTION_CONTENT: Record<Section, React.ReactNode> = {
                 <CompanyLogo src={`/logos/${job.domain}`} alt={job.company} />
                 <div>
                   <div className="text-white/75 text-base font-medium">{job.role}</div>
-                  <div className="text-[#D97757]/70 text-sm mt-0.5">{job.company}</div>
-                  <div className="text-white/30 text-sm mt-0.5">{job.location}</div>
+                  <div className="text-white/60 text-sm mt-0.5">{job.company}</div>
+                  <div className="text-white/50 text-sm mt-0.5">{job.location}</div>
                 </div>
               </div>
-              <span className="text-white/25 text-sm shrink-0 ml-4 mt-0.5">{job.period}</span>
+              <span className="text-white/45 text-sm shrink-0 ml-4 mt-0.5">{job.period}</span>
             </div>
           ))}
         </div>
@@ -140,7 +65,7 @@ const SECTION_CONTENT: Record<Section, React.ReactNode> = {
       {/* Side Quests */}
       <div>
         <div className="flex items-center gap-2 mb-3">
-          <span className="text-xs font-semibold uppercase tracking-widest text-white/25">Side Quests</span>
+          <span className="text-xs font-semibold uppercase tracking-widest text-white/45">Side Quests</span>
           <div className="flex-1 h-px bg-white/[0.06]" />
         </div>
         <div className="space-y-4">
@@ -154,11 +79,11 @@ const SECTION_CONTENT: Record<Section, React.ReactNode> = {
                 <CompanyLogo src={`/logos/${job.domain}`} alt={job.company} />
                 <div>
                   <div className="text-white/75 text-base font-medium">{job.role}</div>
-                  <div className="text-[#D97757]/70 text-sm mt-0.5">{job.company}</div>
-                  <div className="text-white/30 text-sm mt-0.5">{job.location}</div>
+                  <div className="text-white/60 text-sm mt-0.5">{job.company}</div>
+                  <div className="text-white/50 text-sm mt-0.5">{job.location}</div>
                 </div>
               </div>
-              <span className="text-white/25 text-sm shrink-0 ml-4 mt-0.5">{job.period}</span>
+              <span className="text-white/45 text-sm shrink-0 ml-4 mt-0.5">{job.period}</span>
             </div>
           ))}
         </div>
@@ -184,11 +109,11 @@ const SECTION_CONTENT: Record<Section, React.ReactNode> = {
               )}
               <div>
                 <div className="text-white/75 text-base font-medium">{e.role}</div>
-                <div className="text-[#D97757]/70 text-sm mt-0.5">{e.org}</div>
-                <p className="text-white/40 text-sm mt-1 leading-relaxed">{e.desc}</p>
+                <div className="text-white/60 text-sm mt-0.5">{e.org}</div>
+                <p className="text-white/60 text-sm mt-1 leading-relaxed">{e.desc}</p>
               </div>
             </div>
-            <span className="text-white/25 text-sm shrink-0 ml-4 mt-0.5">{e.period}</span>
+            <span className="text-white/45 text-sm shrink-0 ml-4 mt-0.5">{e.period}</span>
           </div>
         ))}
       </div>
@@ -202,14 +127,24 @@ export default function Home() {
   const [displayedSection, setDisplayedSection] = useState<Section | null>(null);
   const [loading, setLoading] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [showHint, setShowHint] = useState(false);
+
+  useEffect(() => {
+    const t = setTimeout(() => setShowHint(true), 5000);
+    return () => clearTimeout(t);
+  }, []);
 
   function selectSection(s: Section) {
     setActiveSection(s);
+  }
+
+  function submitSection() {
+    if (!activeSection) return;
     setDisplayedSection(null);
     setLoading(true);
     setTimeout(() => {
       setLoading(false);
-      setDisplayedSection(s);
+      setDisplayedSection(activeSection);
     }, 600);
   }
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -228,29 +163,8 @@ export default function Home() {
   const selectedLabel = SECTIONS.find((s) => s.value === activeSection)?.label;
   return (
     <div className="flex h-screen bg-[#1a1a1a] text-white overflow-hidden">
-      {/* Sidebar */}
-      <aside className="flex flex-col items-center py-4 px-2 w-12 gap-4 border-r border-white/5 shrink-0">
-        {NAV_ICONS.map(({ label, svg, active }, i) => (
-          <button
-            key={label}
-            title={label}
-            className={`w-8 h-8 flex items-center justify-center rounded-lg transition-colors ${
-              active ? "bg-white/10 text-white" : "text-white/35 hover:text-white/65 hover:bg-white/5"
-            } ${i === 0 ? "mb-1" : ""}`}
-          >
-            {svg}
-          </button>
-        ))}
-        <div className="flex-1" />
-        <button
-          title="Account"
-          className="w-8 h-8 flex items-center justify-center rounded-full bg-[#333] text-white/60 text-xs font-semibold hover:bg-white/10 transition-colors"
-        >
-          RS
-        </button>
-      </aside>
-
-      {/* Ghost icon top-right */}
+      <Particles />
+{/* Ghost icon top-right */}
       <div className="absolute top-4 right-4 text-white/20">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
           <path d="M9 10h.01M15 10h.01M12 2a8 8 0 0 0-8 8v12l3-3 2.5 3L12 19l2.5 3L17 19l3 3V10a8 8 0 0 0-8-8z" />
@@ -271,12 +185,12 @@ export default function Home() {
         {(loading || displayedSection) && (
           <div className="w-full max-w-4xl bg-[#222] border border-white/[0.07] rounded-2xl p-7 mb-5">
             {loading ? (
-              <div className="flex items-center gap-2 text-white/30 text-sm">
+              <div className="flex items-center gap-2 text-white/50 text-sm">
                 <span className="flex gap-1">
                   {[0, 1, 2].map((i) => (
                     <span
                       key={i}
-                      className="w-1.5 h-1.5 rounded-full bg-[#D97757]/60 animate-bounce"
+                      className="w-1.5 h-1.5 rounded-full bg-[#6395FF]/60 animate-bounce"
                       style={{ animationDelay: `${i * 0.15}s` }}
                     />
                   ))}
@@ -299,10 +213,26 @@ export default function Home() {
 
             {/* Inline dropdown trigger */}
             <div className="relative">
+              {/* Speech bubble hint */}
+              {showHint && !activeSection && (
+                <div className="absolute bottom-full mb-3 left-0 animate-fade-in z-50 pointer-events-none">
+                  <div className="bg-[#2e2e2e] border border-white/10 rounded-xl px-3 py-2 text-white/60 text-xs whitespace-nowrap shadow-xl">
+                    click here to explore
+                    {/* Tail */}
+                    <div className="absolute left-4 top-full w-0 h-0"
+                      style={{
+                        borderLeft: "6px solid transparent",
+                        borderRight: "6px solid transparent",
+                        borderTop: "7px solid #2e2e2e",
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
               <button
                 onClick={() => setDropdownOpen((o) => !o)}
                 className="flex items-center gap-1 text-[0.9rem] font-medium transition-colors"
-                style={{ color: selectedLabel ? "#D97757" : "rgba(255,255,255,0.25)" }}
+                style={{ color: selectedLabel ? "#6395FF" : "rgba(255,255,255,0.25)" }}
               >
                 {selectedLabel ?? "___"}
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="mt-0.5 opacity-60">
@@ -320,7 +250,7 @@ export default function Home() {
                         setDropdownOpen(false);
                       }}
                       className={`w-full text-left px-4 py-2 text-sm transition-colors hover:bg-white/[0.06] ${
-                        activeSection === s.value ? "text-[#D97757]" : "text-white/55"
+                        activeSection === s.value ? "text-[#6395FF]" : "text-white/55"
                       }`}
                     >
                       {s.label}
@@ -334,7 +264,7 @@ export default function Home() {
           {/* Bottom bar */}
           <div className="flex items-center justify-between px-4 py-2.5 border-t border-white/[0.06]">
             {/* Left */}
-            <button title="Attach" className="text-white/25 hover:text-white/50 transition-colors">
+            <button title="Attach" className="text-white/45 hover:text-white/50 transition-colors">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <line x1="12" y1="5" x2="12" y2="19" />
                 <line x1="5" y1="12" x2="19" y2="12" />
@@ -343,7 +273,7 @@ export default function Home() {
             {/* Right */}
             <div className="flex items-center gap-3">
             {/* Model selector */}
-            <button className="flex items-center gap-1 text-white/35 text-sm hover:text-white/55 transition-colors">
+            <button className="flex items-center gap-1 text-white/55 text-sm hover:text-white/55 transition-colors">
               <span>Ryan GPT</span>
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <polyline points="6 9 12 15 18 9" />
@@ -364,12 +294,27 @@ export default function Home() {
             </button>
 
             {/* Send */}
+            <div className="relative">
+              {showHint && activeSection && !displayedSection && (
+                <div className="absolute bottom-full mb-3 right-0 animate-fade-in z-50 pointer-events-none">
+                  <div className="bg-[#2e2e2e] border border-white/10 rounded-xl px-3 py-2 text-white/60 text-xs whitespace-nowrap shadow-xl">
+                    click here to view the page!
+                    <div className="absolute right-4 top-full w-0 h-0"
+                      style={{
+                        borderLeft: "6px solid transparent",
+                        borderRight: "6px solid transparent",
+                        borderTop: "7px solid #2e2e2e",
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
             <button
               disabled={!activeSection}
-              onClick={() => activeSection && setActiveSection(activeSection)}
+              onClick={submitSection}
               className={`w-7 h-7 flex items-center justify-center rounded-full transition-all ${
                 activeSection
-                  ? "bg-[#D97757] text-white hover:bg-[#c86a46]"
+                  ? "bg-[#6395FF] text-white hover:bg-[#c86a46]"
                   : "bg-white/8 text-white/18 cursor-not-allowed"
               }`}
             >
@@ -378,6 +323,7 @@ export default function Home() {
                 <polyline points="5 12 12 5 19 12" />
               </svg>
             </button>
+            </div>
             </div>
           </div>
         </div>
@@ -418,7 +364,7 @@ export default function Home() {
             },
             {
               label: "Contact",
-              href: "mailto:ryan@example.com",
+              href: "mailto:ryan.su@queensu.ca",
               svg: (
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />

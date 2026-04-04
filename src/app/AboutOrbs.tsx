@@ -15,7 +15,7 @@ export default function AboutOrbs() {
     <div className="space-y-4">
       <div>
         <h2 className="text-2xl font-bold tracking-tight text-white">Ryan Su</h2>
-        <p className="text-white/40 text-sm mt-1">Computer Engineering @ Queen&apos;s University &nbsp;·&nbsp; SWE Intern @ Questrade</p>
+        <p className="text-white/60 text-sm mt-1">Computer Engineering @ Queen&apos;s University &nbsp;·&nbsp; SWE Intern @ Questrade</p>
       </div>
 
       <div className="relative w-full rounded-xl" style={{ height: 220 }}>
@@ -37,7 +37,7 @@ export default function AboutOrbs() {
           </div>
         ))}
       </div>
-      <p className="text-white/40 text-sm">I like hiking, muay thai, food, and making random projects.</p>
+      <p className="text-white/60 text-sm">I like hiking, muay thai, food, and making random projects.</p>
     </div>
   );
 }
