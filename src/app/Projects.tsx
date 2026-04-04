@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
 type Project = {
@@ -12,30 +13,33 @@ type Project = {
   href?: string;
   github?: string;
   isWebsite?: boolean;
+  image?: string;
 };
 
 const ALL_PROJECTS: Project[] = [
-  { id: "nexus", name: "Nexus", tech: [], why: "Understand why your portfolio performs the way it does.", desc: "Coming soon.", github: "https://github.com/ryan-su-12/nexus" },
+  { id: "nexus", name: "Nexus", tech: [], why: "Understand why your portfolio performs the way it does.", desc: "Coming soon.", github: "https://github.com/ryan-su-12/nexus", image: "/nexus.png" },
   { id: "foresights", name: "Foresights", tech: [], why: "Want a better golf swing? Use Foresights!", desc: "Coming soon.", github: "https://github.com/ryan-su-12/hack-the-hill-foresights" },
-  { id: "flux", name: "Flux", tech: [], why: "Mind Map making app with build in note taking, using LLM's to give mindmaps at the click of a button", desc: "Coming soon.", github: "https://github.com/ryan-su-12/Flux" },
-  { id: "cloud", name: "Cloud Cleanup", tech: [], why: "Create a Go tool that scans an AWS account for unused or underutilized resources and either reports them or automates their cleanup. ", desc: "Coming soon.", github: "https://github.com/ryan-su-12/cloudcleanup" },
+  { id: "flux", name: "Flux", tech: [], why: "Mind Map making app with build in note taking, using LLM's to give mindmaps at the click of a button", desc: "Coming soon.", github: "https://github.com/ryan-su-12/Flux", image: "/flux.jpg" },
+  { id: "cloud", name: "Cloud Cleanup", tech: [], why: "Create a Go tool that scans an AWS account for unused or underutilized resources and either reports them or automates their cleanup.", desc: "Coming soon.", github: "https://github.com/ryan-su-12/cloudcleanup", image: "/cloudcleanup.png" },
   {
     id: "qmind",
     name: "qmind.ca",
     tech: [],
     why: "Built to represent QMIND online — Queen's University's AI research group.",
-    desc: "Coming soon.",
+    desc: "qmind website",
     href: "https://qmind.ca",
     isWebsite: true,
+    image: "/logos/qmind.jpg",
   },
   {
     id: "cucai",
     name: "cucai.ca",
     tech: [],
     why: "Built for the Canadian Undergraduate Conference on AI 2025.",
-    desc: "Coming soon.",
+    desc: "cucai website",
     href: "https://cucai.ca",
     isWebsite: true,
+    image: "/logos/cucai.jpg",
   },
 ];
 
@@ -58,13 +62,17 @@ export default function Projects() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
           >
-            {/* Placeholder image */}
-            <div className="w-full h-28 bg-white/[0.04] border-b border-white/[0.06] flex items-center justify-center">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" className="text-white/15">
-                <rect x="3" y="3" width="18" height="18" rx="2" />
-                <circle cx="8.5" cy="8.5" r="1.5" />
-                <polyline points="21 15 16 10 5 21" />
-              </svg>
+            {/* Thumbnail */}
+            <div className="w-full h-28 bg-white/[0.04] border-b border-white/[0.06] flex items-center justify-center overflow-hidden">
+              {p.image ? (
+                <Image src={p.image} alt={p.name} width={400} height={112} className="w-full h-full object-cover" />
+              ) : (
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" className="text-white/15">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <polyline points="21 15 16 10 5 21" />
+                </svg>
+              )}
             </div>
             {/* Name */}
             <div className="p-3">
@@ -133,12 +141,6 @@ export default function Projects() {
                 transition={{ delay: 0.1 }}
                 className="space-y-4"
               >
-                {/* Why */}
-                <div>
-                  <div className="text-[#6395FF]/70 text-xs font-semibold uppercase tracking-widest mb-1">Why</div>
-                  <p className="text-white/55 text-sm leading-relaxed">{active.why}</p>
-                </div>
-
                 {/* Tech stack */}
                 {active.tech.length > 0 && (
                   <div>
@@ -153,7 +155,7 @@ export default function Projects() {
                   </div>
                 )}
 
-                {/* About */}
+                {/* Why */}
                 <div>
                   <div className="text-[#6395FF]/70 text-xs font-semibold uppercase tracking-widest mb-1">About</div>
                   <p className="text-white/55 text-sm leading-relaxed">{active.desc}</p>
