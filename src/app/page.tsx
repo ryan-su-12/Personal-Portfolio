@@ -1,6 +1,19 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import Image from "next/image";
+import dynamic from "next/dynamic";
+import Projects from "./Projects";
+
+const AboutOrbs = dynamic(() => import("./AboutOrbs"), { ssr: false });
+
+function CompanyLogo({ src, alt }: { src: string; alt: string }) {
+  return (
+    <div className="w-7 h-7 rounded-md mt-0.5 bg-white/10 border border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
+      <Image src={src} alt={alt} width={28} height={28} className="object-contain" />
+    </div>
+  );
+}
 
 const NAV_ICONS = [
   {
@@ -79,56 +92,46 @@ const NAV_ICONS = [
   },
 ];
 
-type Section = "about" | "experience" | "projects" | "extracurriculars" | "contact";
+type Section = "about" | "experience" | "projects" | "extracurriculars";
 
 const SECTIONS: { value: Section; label: string }[] = [
   { value: "about", label: "About" },
   { value: "experience", label: "Experience" },
   { value: "projects", label: "Projects" },
   { value: "extracurriculars", label: "Extra Curriculars" },
-  { value: "contact", label: "Contact" },
 ];
 
 const SECTION_CONTENT: Record<Section, React.ReactNode> = {
-  about: (
-    <div className="space-y-3">
-      <h2 className="text-xl font-medium text-white/90">About Me</h2>
-      <p className="text-white/60 leading-relaxed text-sm">
-        Hi, I&apos;m Ryan — a software engineer passionate about building elegant, user-focused products.
-        I love working at the intersection of design and engineering, and I&apos;m always looking for
-        ways to make complex things feel simple.
-      </p>
-      <p className="text-white/60 leading-relaxed text-sm">
-        When I&apos;m not coding, you&apos;ll find me exploring new technologies, contributing to open source,
-        or enjoying the outdoors.
-      </p>
-    </div>
-  ),
+  about: <AboutOrbs />,
   experience: (
     <div className="space-y-6">
       <h2 className="text-xl font-medium text-white/90">Experience</h2>
 
+      <div className="grid grid-cols-2 gap-6">
       {/* SWE Internships */}
       <div>
         <div className="flex items-center gap-2 mb-3">
-          <span className="text-xs font-semibold uppercase tracking-widest text-white/25">SWE Internships</span>
+          <span className="text-xs font-semibold uppercase tracking-widest text-white/25 whitespace-nowrap">SWE Internships</span>
           <div className="flex-1 h-px bg-white/[0.06]" />
         </div>
         <div className="space-y-4">
           {[
-            { role: "Software Engineer Intern", company: "SAP", period: "Jan 2026 – Present", location: "Vancouver, BC" },
-            { role: "Software Engineer Intern", company: "Kinaxis", period: "Sep 2025 – Dec 2025", location: "Toronto, ON" },
-            { role: "Software Engineer Intern", company: "Manulife", period: "Apr 2025 – Aug 2025", location: "Toronto, ON" },
-            { role: "Software Engineer Intern", company: "Questrade", period: "—", location: "Toronto, ON" },
-            { role: "Software Engineer Intern", company: "Scotiabank", period: "May 2024 – Aug 2024", location: "Toronto, ON" },
+            { role: "Software Engineer Intern", company: "Questrade", domain: "questrade-logo.png", period: "May 2026 – Present", location: "Toronto, ON" },
+            { role: "Software Engineer Intern", company: "SAP", domain: "sap-logo.jpg", period: "Jan 2026 – Apr 2026", location: "Vancouver, BC" },
+            { role: "Software Engineer Intern", company: "Kinaxis", domain: "kinaxis-logo.jpg", period: "Sep 2025 – Dec 2025", location: "Toronto, ON" },
+            { role: "Software Engineer Intern", company: "Manulife", domain: "manulife-logo.jpg", period: "Apr 2025 – Aug 2025", location: "Toronto, ON" },
+            { role: "Software Engineer Intern", company: "Scotiabank", domain: "scotiabank-logo.png", period: "May 2024 – Aug 2024", location: "Toronto, ON" },
           ].map((job) => (
-            <div key={job.company} className="flex items-start justify-between border-l-2 border-[#D97757]/30 pl-3">
-              <div>
-                <div className="text-white/75 text-sm font-medium">{job.role}</div>
-                <div className="text-[#D97757]/70 text-xs mt-0.5">{job.company}</div>
-                <div className="text-white/30 text-xs mt-0.5">{job.location}</div>
+            <div key={job.company} className="flex items-start justify-between">
+              <div className="flex items-start gap-2.5">
+                <CompanyLogo src={`/logos/${job.domain}`} alt={job.company} />
+                <div>
+                  <div className="text-white/75 text-base font-medium">{job.role}</div>
+                  <div className="text-[#D97757]/70 text-sm mt-0.5">{job.company}</div>
+                  <div className="text-white/30 text-sm mt-0.5">{job.location}</div>
+                </div>
               </div>
-              <span className="text-white/25 text-xs shrink-0 ml-4 mt-0.5">{job.period}</span>
+              <span className="text-white/25 text-sm shrink-0 ml-4 mt-0.5">{job.period}</span>
             </div>
           ))}
         </div>
@@ -142,142 +145,50 @@ const SECTION_CONTENT: Record<Section, React.ReactNode> = {
         </div>
         <div className="space-y-4">
           {[
-            {
-              role: "AI Data Trainer",
-              company: "Cohere",
-              period: "Oct 2025 – Mar 2026",
-              location: "Freelance · Remote",
-              desc: "Trained and evaluated large language models to improve output quality and alignment.",
-            },
-            {
-              role: "Production Engineer Fellow",
-              company: "Meta × MLH Fellowship",
-              period: "Jun 2025 – Aug 2025",
-              location: "Remote",
-              desc: "Selected for the MLH Fellowship partnered with Meta, focusing on production engineering and systems.",
-            },
+            { role: "AI Data Trainer", company: "Cohere", domain: "cohere-logo.png", period: "Oct 2025 – Mar 2026", location: "Freelance · Remote" },
+            { role: "Release Team & Developer", company: "Kubernetes", domain: "k8s-logo.png", period: "Jan 2025 – Sep 2025", location: "Open Source" },
+            { role: "Production Engineer Fellow", company: "Meta × MLH Fellowship", domain: "meta-logo.png", period: "Jun 2025 – Aug 2025", location: "Remote" },
           ].map((job) => (
-            <div key={job.company} className="border-l-2 border-white/10 pl-3">
-              <div className="flex items-start justify-between">
+            <div key={job.company} className="flex items-start justify-between">
+              <div className="flex items-start gap-2.5">
+                <CompanyLogo src={`/logos/${job.domain}`} alt={job.company} />
                 <div>
-                  <div className="text-white/75 text-sm font-medium">{job.role}</div>
-                  <div className="text-white/40 text-xs mt-0.5">{job.company}</div>
-                  <div className="text-white/25 text-xs mt-0.5">{job.location}</div>
+                  <div className="text-white/75 text-base font-medium">{job.role}</div>
+                  <div className="text-[#D97757]/70 text-sm mt-0.5">{job.company}</div>
+                  <div className="text-white/30 text-sm mt-0.5">{job.location}</div>
                 </div>
-                <span className="text-white/25 text-xs shrink-0 ml-4 mt-0.5">{job.period}</span>
               </div>
-              <p className="text-white/40 text-xs mt-1.5 leading-relaxed">{job.desc}</p>
+              <span className="text-white/25 text-sm shrink-0 ml-4 mt-0.5">{job.period}</span>
             </div>
           ))}
         </div>
       </div>
-    </div>
-  ),
-  projects: (
-    <div className="space-y-5">
-      <h2 className="text-xl font-medium text-white/90">Projects</h2>
-
-      {/* Apps */}
-      <div>
-        <div className="flex items-center gap-2 mb-3">
-          <span className="text-xs font-semibold uppercase tracking-widest text-white/25">Apps</span>
-          <div className="flex-1 h-px bg-white/[0.06]" />
-        </div>
-        <div className="grid grid-cols-2 gap-2.5">
-          {[
-            { name: "Nexus", tech: "—", desc: "Coming soon." },
-            { name: "Shawarma Insider", tech: "—", desc: "Coming soon." },
-            { name: "Flux", tech: "—", desc: "Coming soon." },
-            { name: "Cloud Cleanup", tech: "—", desc: "Coming soon." },
-          ].map((p) => (
-            <div key={p.name} className="bg-white/[0.04] border border-white/[0.07] rounded-xl p-3.5 hover:bg-white/[0.07] transition-colors cursor-pointer">
-              <div className="text-white/78 font-medium text-sm mb-1">{p.name}</div>
-              <div className="text-[#D97757]/60 text-xs mb-1.5">{p.tech}</div>
-              <p className="text-white/35 text-xs leading-relaxed">{p.desc}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Websites */}
-      <div>
-        <div className="flex items-center gap-2 mb-3">
-          <span className="text-xs font-semibold uppercase tracking-widest text-white/25">Websites</span>
-          <div className="flex-1 h-px bg-white/[0.06]" />
-        </div>
-        <div className="grid grid-cols-2 gap-2.5">
-          {[
-            { name: "qmind.ca", href: "https://qmind.ca", desc: "Website for QMIND, Queen&apos;s AI research group." },
-            { name: "cucai.ca", href: "https://cucai.ca", desc: "Website for the Canadian Undergraduate Conference on AI." },
-          ].map((p) => (
-            <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer"
-              className="bg-white/[0.04] border border-white/[0.07] rounded-xl p-3.5 hover:bg-white/[0.07] transition-colors block">
-              <div className="flex items-center gap-1.5 mb-1">
-                <div className="text-white/78 font-medium text-sm">{p.name}</div>
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-white/25">
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                  <polyline points="15 3 21 3 21 9" />
-                  <line x1="10" y1="14" x2="21" y2="3" />
-                </svg>
-              </div>
-              <p className="text-white/35 text-xs leading-relaxed">{p.desc}</p>
-            </a>
-          ))}
-        </div>
       </div>
     </div>
   ),
+  projects: <Projects />,
   extracurriculars: (
     <div className="space-y-5">
       <h2 className="text-xl font-medium text-white/90">Extra Curriculars</h2>
       <div className="space-y-5">
         {[
-          {
-            role: "Release Team & Developer",
-            org: "Kubernetes",
-            period: "Jan 2025 – Sep 2025",
-            desc: "Contributed to release notes and documentation for Kubernetes releases.",
-          },
-          {
-            role: "Director of Design",
-            org: "QMIND",
-            period: "Mar 2024 – Apr 2025",
-            desc: "Managed 2 client-facing AI projects (Blue J, Noda) and 3 internal innovation AI projects. Led design direction across the organization.",
-          },
-          {
-            role: "Frontend Web Developer",
-            org: "Canadian Undergraduate Conference on Artificial Intelligence (CUCAI)",
-            period: "Oct 2024 – Mar 2025",
-            desc: "Built and maintained the frontend for CUCAI 2025 — a national AI conference for undergraduate students.",
-          },
+          { role: "Director of Design", org: "QMIND", logo: "qmind.jpg", period: "Mar 2024 – Apr 2025", desc: "Managed 2 client-facing AI projects (Blue J, Noda) and 3 internal innovation AI projects. Led design direction across the organization." },
+          { role: "Frontend Web Developer", org: "Canadian Undergraduate Conference on AI (CUCAI)", logo: "cucai.jpg", period: "Oct 2024 – Mar 2025", desc: "Built and maintained the frontend for CUCAI 2025 — a national AI conference for undergraduate students." },
         ].map((e) => (
-          <div key={e.role} className="border-l-2 border-[#D97757]/30 pl-3">
-            <div className="flex items-start justify-between">
+          <div key={e.role} className="flex items-start justify-between">
+            <div className="flex items-start gap-2.5">
+              {e.logo ? (
+                <CompanyLogo src={`/logos/${e.logo}`} alt={e.org} />
+              ) : (
+                <div className="w-7 h-7 rounded-md mt-0.5 bg-white/10 border border-white/10 shrink-0" />
+              )}
               <div>
-                <div className="text-white/75 text-sm font-medium">{e.role}</div>
-                <div className="text-[#D97757]/70 text-xs mt-0.5">{e.org}</div>
+                <div className="text-white/75 text-base font-medium">{e.role}</div>
+                <div className="text-[#D97757]/70 text-sm mt-0.5">{e.org}</div>
+                <p className="text-white/40 text-sm mt-1 leading-relaxed">{e.desc}</p>
               </div>
-              <span className="text-white/25 text-xs shrink-0 ml-4 mt-0.5">{e.period}</span>
             </div>
-            <p className="text-white/40 text-xs mt-1.5 leading-relaxed">{e.desc}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  ),
-  contact: (
-    <div className="space-y-4">
-      <h2 className="text-xl font-medium text-white/90">Contact</h2>
-      <p className="text-white/55 text-sm">Feel free to reach out — I&apos;m always open to new opportunities and conversations.</p>
-      <div className="space-y-2">
-        {[
-          { label: "Email", value: "ryan@example.com" },
-          { label: "LinkedIn", value: "linkedin.com/in/ryan-z-su" },
-          { label: "GitHub", value: "github.com/ryan-su-12" },
-        ].map((c) => (
-          <div key={c.label} className="flex items-center gap-3">
-            <span className="text-white/30 text-xs w-16">{c.label}</span>
-            <span className="text-[#D97757]/80 text-sm">{c.value}</span>
+            <span className="text-white/25 text-sm shrink-0 ml-4 mt-0.5">{e.period}</span>
           </div>
         ))}
       </div>
@@ -285,30 +196,22 @@ const SECTION_CONTENT: Record<Section, React.ReactNode> = {
   ),
 };
 
-function ClaudeIcon() {
-  return (
-    <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
-      {Array.from({ length: 6 }, (_, i) => {
-        const rad = ((i * 30 - 90) * Math.PI) / 180;
-        return (
-          <line
-            key={i}
-            x1="18" y1="18"
-            x2={18 + 14 * Math.cos(rad)}
-            y2={18 + 14 * Math.sin(rad)}
-            stroke="#D97757"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-        );
-      })}
-    </svg>
-  );
-}
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState<Section | null>(null);
+  const [displayedSection, setDisplayedSection] = useState<Section | null>(null);
+  const [loading, setLoading] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+
+  function selectSection(s: Section) {
+    setActiveSection(s);
+    setDisplayedSection(null);
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+      setDisplayedSection(s);
+    }, 600);
+  }
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   // Close dropdown on outside click
@@ -355,24 +258,41 @@ export default function Home() {
       </div>
 
       {/* Main */}
-      <main className="flex flex-col flex-1 items-center justify-center px-4 pb-10 relative">
+      <main className="flex flex-col flex-1 items-center justify-center px-8 pb-10 relative">
         {/* Greeting */}
-        <div className="flex items-center gap-3 mb-7">
-          <ClaudeIcon />
-          <h1 className="text-[2.2rem] font-light tracking-tight text-white/88">
+        <div className="flex items-center gap-4 mb-10">
+          <Image src="/logos/bowl.png" alt="bowl" width={44} height={44} className="object-contain rounded-full" />
+          <h1 className="text-[2.6rem] font-light tracking-tight text-white/88">
             Welcome to my portfolio
           </h1>
         </div>
 
         {/* Section content panel */}
-        {activeSection && (
-          <div className="w-full max-w-2xl bg-[#222] border border-white/[0.07] rounded-2xl p-5 mb-4 animate-fade-in h-72 overflow-y-auto">
-            {SECTION_CONTENT[activeSection]}
+        {(loading || displayedSection) && (
+          <div className="w-full max-w-4xl bg-[#222] border border-white/[0.07] rounded-2xl p-7 mb-5">
+            {loading ? (
+              <div className="flex items-center gap-2 text-white/30 text-sm">
+                <span className="flex gap-1">
+                  {[0, 1, 2].map((i) => (
+                    <span
+                      key={i}
+                      className="w-1.5 h-1.5 rounded-full bg-[#D97757]/60 animate-bounce"
+                      style={{ animationDelay: `${i * 0.15}s` }}
+                    />
+                  ))}
+                </span>
+                <span>Generating...</span>
+              </div>
+            ) : (
+              <div className="animate-fade-in">
+                {SECTION_CONTENT[displayedSection!]}
+              </div>
+            )}
           </div>
         )}
 
         {/* Input card */}
-        <div className="w-full max-w-2xl bg-[#252525] rounded-2xl border border-white/[0.07] shadow-2xl">
+        <div className="w-full max-w-4xl bg-[#252525] rounded-2xl border border-white/[0.07] shadow-2xl">
           {/* Prompt row — looks like a typed LLM message */}
           <div className="flex items-center gap-2 px-5 py-3.5" ref={dropdownRef}>
             <span className="text-white/50 text-[0.9rem] whitespace-nowrap">bring me to</span>
@@ -396,7 +316,7 @@ export default function Home() {
                     <button
                       key={s.value}
                       onClick={() => {
-                        setActiveSection(s.value);
+                        selectSection(s.value);
                         setDropdownOpen(false);
                       }}
                       className={`w-full text-left px-4 py-2 text-sm transition-colors hover:bg-white/[0.06] ${
@@ -424,7 +344,7 @@ export default function Home() {
             <div className="flex items-center gap-3">
             {/* Model selector */}
             <button className="flex items-center gap-1 text-white/35 text-sm hover:text-white/55 transition-colors">
-              <span>Sonnet 4.5</span>
+              <span>Ryan GPT</span>
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <polyline points="6 9 12 15 18 9" />
               </svg>
@@ -463,7 +383,7 @@ export default function Home() {
         </div>
 
         {/* Links bar */}
-        <div className="flex items-center gap-2 mt-5 flex-wrap justify-center">
+        <div className="flex items-center gap-2 mt-5 flex-wrap justify-center w-full max-w-4xl">
           {[
             {
               label: "GitHub",
