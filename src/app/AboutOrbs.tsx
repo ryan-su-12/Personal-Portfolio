@@ -50,7 +50,7 @@ export default function AboutOrbs() {
           </div>
         ))}
       </div>
-      <p className="text-white/60 text-sm">I like hiking, muay thai, food, and making random projects.</p>
+      <p className="text-white/60 text-sm">I like hiking, muay thai, food, coding, and personal finance.</p>
     </div>
   );
 }
